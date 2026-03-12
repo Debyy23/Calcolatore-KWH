@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcolatore kWh</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #255782, #1b3975);
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+
+.container{
+background-color: white;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+text-align: center;
+width: 300px;
+}
+
+h2{
+color: #0077cc;
+}
+
+input{
+padding: 10px;
+margin: 10px;
+width: 80%;
+border-radius: 6px;
+border: 1px solid #ccc;
+}
+
+button{
+padding: 10px 20px;
+background-color: #1770ff;
+color: white;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+font-weight: bold;
+}
+
+button:hover{
+background-color: #04285d;
+}
+
+#risultato{
+margin-top: 20px;
+font-size: 18px;
+font-weight: bold;
+color: #333;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Calcolatore kWh</h2>
+
+<input type="number" id="watt" placeholder="Potenza in Watt (es. 2000)">
+<br>
+
+<input type="number" id="ore" placeholder="Ore d'uso giornaliere">
+<br>
+
+<button onclick="calcolaKwh()">Calcola</button>
+
+<p id="risultato">Consumo: 0 kWh</p>
+
+</div>
+
+<script>
+
+function calcolaKwh(){
+
+let watt = document.getElementById("watt").value;
+let ore = document.getElementById("ore").value;
+
+let kwh = (watt * ore) / 1000;
+
+document.getElementById("risultato").innerHTML = "Consumo: " + kwh + " kWh";
+
+}
+
+</script>
+
+</body>
+</html>
